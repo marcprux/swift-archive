@@ -137,8 +137,10 @@ The package uses Swift Package Manager traits to control optional compression li
 |-------|---------|-------------|
 | `GzipSupport` | Enabled | zlib (available in macOS SDK) |
 | `Bzip2Support` | Enabled | bzip2 (available in macOS SDK) |
-| `LZMASupport` | Disabled | Requires liblzma (e.g., `brew install xz`) |
-| `ZstdSupport` | Disabled | Requires libzstd (e.g., `brew install zstd`) |
+| `LZMASupport` | Disabled | liblzma (available in macOS SDK; on Linux, e.g., `apt install liblzma-dev`) |
+| `ZstdSupport` | Disabled | zstd (built from source on macOS; on Linux, e.g., `apt install libzstd-dev`) |
+
+On macOS neither trait needs Homebrew. Because the system liblzma has the multi-threaded encoder only since macOS 14, xz compression is single-threaded on macOS.
 
 Enable additional traits:
 
@@ -305,7 +307,8 @@ This repository is a purely additive fork of [libarchive/libarchive](https://git
 
 - `Package.swift` — Swift Package Manager manifest that compiles libarchive sources directly and declares the Swift targets and traits.
 - `Sources/Archive/` — The idiomatic Swift wrapper API (`ArchiveReader`, `ArchiveWriter`, `ArchiveEntry`, etc.).
-- `Sources/Cliblzma/` and `Sources/Clibzstd/` — Module maps for optional system libraries used by the `LZMASupport` and `ZstdSupport` traits.
+- `Sources/Cliblzma/` and `Sources/Clibzstd/` — Module maps for optional system libraries used by the `LZMASupport` and `ZstdSupport` traits on Linux and Windows.
+- `Sources/CLZMAHeaders/` — The public domain liblzma headers that the macOS SDK lacks, used by the `LZMASupport` trait on macOS.
 - `Tests/ArchiveTests/` — Swift Testing-based test suite for the wrapper.
 - `Scripts/swift-release.sh` — Automates merging an upstream release tag and publishing the version-matched Swift release (see [Synchronizing Releases with Upstream](#synchronizing-releases-with-upstream)).
 - `README-SWIFT.md` — This document.

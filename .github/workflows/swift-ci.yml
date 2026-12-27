@@ -23,7 +23,8 @@ jobs:
         run: swift test -c release --parallel --enable-all-traits
 
   android:
-    runs-on: ubuntu-latest
+    # Swift 6.3 has no toolchain for Ubuntu 26.04, which ubuntu-latest now is.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
       - name: "Test Swift Package on Android"
